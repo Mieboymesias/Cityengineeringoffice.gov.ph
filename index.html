@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>City Engineering Office | Transparency Portal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f7f8;color:#24313a}
+header{background:#193f50;color:white;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px;position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:52px;height:52px;background:white;color:#e22;border-radius:7px;display:grid;place-items:center;font-weight:900;font-size:17px}
+.brand b{font-size:21px;display:block}.brand small{opacity:.85}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}nav a,nav button{color:white;text-decoration:none;font-weight:bold;border:0;background:none;cursor:pointer;font-size:14px}
+.dropdown{position:relative}.dropmenu{display:none;position:absolute;top:28px;left:-15px;background:white;width:245px;box-shadow:0 8px 20px #0003;border-radius:5px;overflow:hidden}.dropdown:hover .dropmenu{display:block}.dropmenu a{display:block;color:#25333a;padding:14px}.dropmenu a:hover{background:#edf3f5}
+.hero{min-height:430px;background:linear-gradient(#123f2ccc,#123f2ccc),url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1800&q=80') center/cover;display:grid;place-items:center;text-align:center;color:white;padding:40px}.hero h1{font-size:46px;margin:20px 0 10px}.hero p{font-size:20px}.stats{display:flex;justify-content:center;gap:70px;margin-top:35px}.stats b{font-size:30px;display:block}
+.wrap{max-width:1200px;margin:auto;padding:45px 20px}.title{border-bottom:2px solid #1d9a59;margin-bottom:22px}.title h2{color:#1d596f}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{background:white;padding:25px;border-radius:10px;box-shadow:0 3px 12px #0001;border-top:5px solid #1d596f}.card b{font-size:30px;display:block}.card span{color:#68747b}
+.toolbar{display:flex;gap:10px;margin-bottom:20px}.toolbar input,.toolbar select,.editbox input,.editbox textarea{padding:12px;border:1px solid #ccd5d9;border-radius:6px}.toolbar input{flex:1}.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.project{background:white;border-radius:10px;padding:20px;box-shadow:0 3px 12px #0001}.project h3{margin-top:10px}.badge{padding:5px 9px;border-radius:20px;font-size:12px;font-weight:bold}.ongoing{background:#fff0b8;color:#765900}.completed{background:#d9f4e3;color:#14633a}.bar{height:9px;background:#e5ebed;border-radius:10px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;background:#2682b5}.map{height:300px;background:linear-gradient(135deg,#dcece7,#bdd4c9);display:grid;place-items:center;text-align:center;border-radius:10px;font-weight:bold;font-size:25px;color:#315a4b}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.box{background:white;padding:25px;border-radius:10px;box-shadow:0 3px 12px #0001}
+table{width:100%;border-collapse:collapse;background:white}th,td{padding:13px;border-bottom:1px solid #e5e8ea;text-align:left}th{background:#193f50;color:white}.tablewrap{overflow:auto;border-radius:10px;box-shadow:0 3px 12px #0001}
+footer{background:#193f50;color:white;text-align:center;padding:35px}
+#editor{display:none;position:fixed;inset:0;background:#0008;z-index:100;overflow:auto;padding:30px}.panel{background:white;max-width:900px;margin:auto;border-radius:12px;padding:25px}.panel h2{margin-top:0}.editbox{display:grid;gap:10px;margin:15px 0}.editbox label{font-weight:bold}.editbox input,.editbox textarea{width:100%}.buttons{display:flex;gap:10px;justify-content:flex-end}.btn{border:0;padding:11px 17px;border-radius:6px;cursor:pointer;font-weight:bold}.save{background:#1b8e52;color:white}.cancel{background:#e9eef0}.danger{background:#b92828;color:white}
+.project-row{border:1px solid #dfe5e8;padding:15px;border-radius:8px;margin:10px 0}.project-row input,.project-row select{padding:9px;margin:3px;border:1px solid #ccd5d9;border-radius:5px}
+@media(max-width:850px){.cards,.projects,.grid3{grid-template-columns:1fr 1fr}.hero h1{font-size:34px}header{flex-wrap:wrap}.stats{gap:30px}}
+@media(max-width:600px){.cards,.projects,.grid3{grid-template-columns:1fr}.hero h1{font-size:27px}.toolbar{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo" id="logoText">CEO</div>
+    <div><b id="officeName">CITY ENGINEERING OFFICE</b><small id="officeSub">CITY GOVERNMENT OF SURIGAO</small></div>
+  </div>
+  <nav>
+    <a href="#home">HOME</a>
+    <div class="dropdown"><button>ENGINEERING DIVISION ▾</button><div class="dropmenu">
+      <a href="#division">Construction Division</a><a href="#division">Planning & Programming Division</a><a href="#division">Maintenance Division</a><a href="#division">Administrative Division</a>
+    </div></div>
+    <div class="dropdown"><button>PROJECTS ▾</button><div class="dropmenu">
+      <a href="#projects">2026 Ongoing</a><a href="#projects">2026 Completed</a><a href="#projects">2025 Ongoing</a><a href="#projects">Project Map</a>
+    </div></div>
+    <div class="dropdown"><button>TRANSPARENCY ▾</button><div class="dropmenu">
+      <a href="#transparency">Transparency Seal</a><a href="#projects">Project Status</a><a href="#accomplishments">Key Accomplishments</a><a href="#budget">Budget & Contracts</a><a href="#reports">Reports</a><a href="#charter">Citizen's Charter</a>
+    </div></div>
+    <button onclick="openEditor()">✎ EDIT WEBSITE</button>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div>
+    <div style="font-size:60px">🏛️</div>
+    <h1 id="heroTitle">TRANSPARENCY & PROJECT<br>MONITORING PORTAL</h1>
+    <p id="heroSubtitle">City Engineering Office • City Government of Surigao</p>
+    <div class="stats"><div><b id="heroInvestment">₱1.1B</b><span>Total Investment</span></div><div><b id="heroProjects">244</b><span>Total Projects</span></div></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="title"><h2>PROJECT MONITORING DASHBOARD</h2><small id="updated">Last updated: —</small></div>
+  <div class="cards">
+    <div class="card"><b id="total">0</b><span>Total Projects</span></div>
+    <div class="card"><b id="ongoing">0</b><span>Ongoing Projects</span></div>
+    <div class="card"><b id="completed">0</b><span>Completed Projects</span></div>
+    <div class="card"><b id="amount">₱0</b><span>Total Contract Amount</span></div>
+  </div>
+</section>
+
+<section class="wrap" id="projects">
+  <div class="title"><h2>PROJECT STATUS</h2></div>
+  <div class="toolbar"><input id="search" placeholder="🔎 Search project, barangay, contractor..."><select id="filter"><option value="all">All Status</option><option>Ongoing</option><option>Completed</option></select></div>
+  <div class="projects" id="projectList"></div>
+</section>
+
+<section class="wrap"><div class="title"><h2>INFRASTRUCTURE PROJECT MAP</h2></div><div class="map">🗺️<br>YOUR QGIS / GIS PROJECT MAP<br><small style="font-size:14px;font-weight:normal">Replace this box with your interactive map.</small></div></section>
+
+<section class="wrap" id="accomplishments"><div class="title"><h2>KEY ACCOMPLISHMENTS</h2></div><div class="grid3">
+  <div class="box"><h3>Road Infrastructure</h3><p>Road rehabilitation, improvement and maintenance projects.</p></div>
+  <div class="box"><h3>Drainage & Waterways</h3><p>Drainage rehabilitation, declogging and waterway maintenance.</p></div>
+  <div class="box"><h3>Government Buildings</h3><p>Construction, repair and maintenance of public facilities.</p></div>
+</div></section>
+
+<section class="wrap" id="budget"><div class="title"><h2>BUDGET & CONTRACTS</h2></div><div class="tablewrap"><table><thead><tr><th>Project</th><th>Barangay</th><th>Contract Amount</th><th>Status</th></tr></thead><tbody id="budgetList"></tbody></table></div></section>
+
+<section class="wrap" id="reports"><div class="title"><h2>REPORTS</h2></div><div class="grid3">
+  <div class="box"><h3>Project Status Reports</h3><p>Monthly and quarterly monitoring reports.</p><button class="btn save">VIEW REPORTS</button></div>
+  <div class="box"><h3>Annual Accomplishment</h3><p>Annual infrastructure accomplishment reports.</p><button class="btn save">VIEW REPORTS</button></div>
+  <div class="box"><h3>Inspection Reports</h3><p>Inspection and maintenance reports.</p><button class="btn save">VIEW REPORTS</button></div>
+</div></section>
+
+<section class="wrap" id="transparency"><div class="title"><h2>TRANSPARENCY SEAL</h2></div><div class="grid3">
+  <div class="box"><h3>Agency Information</h3><p>Mandate, functions, organizational structure, officials and contact information.</p></div>
+  <div class="box"><h3>Financial Information</h3><p>Approved budgets and applicable financial disclosure documents.</p></div>
+  <div class="box"><h3>Procurement Information</h3><p>Procurement plans, contracts and applicable procurement documents.</p></div>
+</div></section>
+
+<section class="wrap" id="charter"><div class="title"><h2>CITIZEN'S CHARTER</h2></div><div class="box">
+  <h3>Engineering Certification Request</h3><p><b>Requirements:</b> Valid ID, written request and applicable supporting documents.</p>
+  <ol><li>Submit request</li><li>Verification</li><li>Technical evaluation</li><li>Approval</li><li>Release</li></ol>
+  <p><b>Important:</b> Replace this sample with the office's officially approved Citizen's Charter.</p>
+</div></section>
+
+<footer><b id="footerName">CITY ENGINEERING OFFICE</b><br>City Government of Surigao<br><small>Transparency & Project Monitoring Portal</small></footer>
+
+<div id="editor">
+<div class="panel">
+<h2>✎ EASY WEBSITE EDITOR</h2>
+<p>You can change the website text and projects here without editing HTML code.</p>
+<div class="editbox">
+<label>Office Name</label><input id="eOffice">
+<label>Subtitle</label><input id="eSub">
+<label>Hero Title</label><input id="eHero">
+<label>Hero Subtitle</label><input id="eHeroSub">
+<label>Total Investment Display</label><input id="eInvestment">
+</div>
+<h3>PROJECTS</h3>
+<div id="projectEditor"></div>
+<div class="buttons"><button class="btn save" onclick="addProject()">+ ADD PROJECT</button><button class="btn cancel" onclick="closeEditor()">CANCEL</button><button class="btn save" onclick="saveAll()">SAVE CHANGES</button></div>
+</div>
+</div>
+
+<script>
+const starter=[
+{name:"Construction of New BHS",barangay:"Togbongon",contractor:"EYT",amount:1997428.26,year:2026,progress:30,status:"Ongoing"},
+{name:"Construction of Brgy. Serna BHS, Phase 2",barangay:"Serna",contractor:"MAMANGUN",amount:1997428.26,year:2026,progress:17,status:"Ongoing"},
+{name:"Reconstruction of Brgy. Luna Multi-Purpose Building",barangay:"Luna",contractor:"GIL",amount:3134689.95,year:2025,progress:100,status:"Completed"},
+{name:"Drainage Rehabilitation – Diez Street",barangay:"Diez Street",contractor:"Sample Contractor",amount:3420000,year:2025,progress:100,status:"Completed"}
+];
+let data=JSON.parse(localStorage.getItem("ceoEasySite")||"null")||{office:"CITY ENGINEERING OFFICE",sub:"CITY GOVERNMENT OF SURIGAO",hero:"TRANSPARENCY & PROJECT MONITORING PORTAL",heroSub:"City Engineering Office • City Government of Surigao",investment:"₱1.1B",projects:starter};
+
+function money(n){return "₱"+Number(n).toLocaleString("en-PH",{maximumFractionDigits:2})}
+function render(){
+ document.getElementById("officeName").textContent=data.office;document.getElementById("officeSub").textContent=data.sub;document.getElementById("footerName").textContent=data.office;
+ document.getElementById("heroTitle").innerHTML=data.hero.replace(/\n/g,"<br>");document.getElementById("heroSubtitle").textContent=data.heroSub;document.getElementById("heroInvestment").textContent=data.investment;
+ const q=(document.getElementById("search").value||"").toLowerCase(), f=document.getElementById("filter").value;
+ let ps=data.projects.filter(p=>(f==="all"||p.status===f)&&[p.name,p.barangay,p.contractor].join(" ").toLowerCase().includes(q));
+ document.getElementById("projectList").innerHTML=ps.map(p=>`<article class="project"><span class="badge ${p.status.toLowerCase()}">${p.status}</span><h3>${p.name}</h3><small>Barangay: ${p.barangay}<br>Contractor: ${p.contractor}<br>Year: ${p.year}<br>Contract Amount: ${money(p.amount)}</small><div class="bar"><i style="width:${p.progress}%"></i></div><b>${p.progress}% Accomplishment</b></article>`).join("")||"<p>No project found.</p>";
+ document.getElementById("total").textContent=data.projects.length;document.getElementById("ongoing").textContent=data.projects.filter(p=>p.status==="Ongoing").length;document.getElementById("completed").textContent=data.projects.filter(p=>p.status==="Completed").length;document.getElementById("amount").textContent=money(data.projects.reduce((a,p)=>a+Number(p.amount),0));document.getElementById("heroProjects").textContent=data.projects.length;document.getElementById("updated").textContent="Last updated: "+new Date().toLocaleDateString("en-PH",{year:"numeric",month:"long",day:"numeric"});
+ document.getElementById("budgetList").innerHTML=data.projects.map(p=>`<tr><td>${p.name}</td><td>${p.barangay}</td><td>${money(p.amount)}</td><td><span class="badge ${p.status.toLowerCase()}">${p.status}</span></td></tr>`).join("");
+}
+function openEditor(){
+ document.getElementById("editor").style.display="block";document.getElementById("eOffice").value=data.office;document.getElementById("eSub").value=data.sub;document.getElementById("eHero").value=data.hero;document.getElementById("eHeroSub").value=data.heroSub;document.getElementById("eInvestment").value=data.investment;drawProjectEditor();
+}
+function closeEditor(){document.getElementById("editor").style.display="none"}
+function drawProjectEditor(){
+ document.getElementById("projectEditor").innerHTML=data.projects.map((p,i)=>`<div class="project-row"><input data-i="${i}" data-k="name" value="${p.name}" placeholder="Project name"><input data-i="${i}" data-k="barangay" value="${p.barangay}" placeholder="Barangay"><input data-i="${i}" data-k="contractor" value="${p.contractor}" placeholder="Contractor"><input data-i="${i}" data-k="amount" type="number" value="${p.amount}" placeholder="Amount"><input data-i="${i}" data-k="year" type="number" value="${p.year}" placeholder="Year"><input data-i="${i}" data-k="progress" type="number" min="0" max="100" value="${p.progress}" placeholder="%"><select data-i="${i}" data-k="status"><option ${p.status==="Ongoing"?"selected":""}>Ongoing</option><option ${p.status==="Completed"?"selected":""}>Completed</option></select><button class="btn danger" onclick="removeProject(${i})">Delete</button></div>`).join("");
+}
+function addProject(){data.projects.push({name:"New Project",barangay:"",contractor:"",amount:0,year:2026,progress:0,status:"Ongoing"});drawProjectEditor()}
+function removeProject(i){data.projects.splice(i,1);drawProjectEditor()}
+function saveAll(){
+ data.office=document.getElementById("eOffice").value;data.sub=document.getElementById("eSub").value;data.hero=document.getElementById("eHero").value;data.heroSub=document.getElementById("eHeroSub").value;data.investment=document.getElementById("eInvestment").value;
+ document.querySelectorAll("#projectEditor [data-i]").forEach(el=>{let i=Number(el.dataset.i),k=el.dataset.k;data.projects[i][k]=(k==="amount"||k==="year"||k==="progress")?Number(el.value):el.value});
+ localStorage.setItem("ceoEasySite",JSON.stringify(data));render();closeEditor();alert("Website changes saved on this browser.");
+}
+document.getElementById("search").addEventListener("input",render);document.getElementById("filter").addEventListener("change",render);render();
+</script>
+</body>
+</html>
